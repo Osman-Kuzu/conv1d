@@ -1,32 +1,33 @@
 # conv1d
 
-A sliding weighted sum is the whole of a 1D convolution. conv1d is valid mode, no padding.
+1D convolution, valid mode. No padding, so the output is shorter than the signal by `len(kernel) - 1`.
 
-Field: Mathematics.
+```python
+import conv1d
 
-## Run
-
-```
-python conv1d.py
+conv1d.conv1d([1.0, 2.0, 3.0], [1.0, 1.0])  # [3.0, 5.0]
 ```
 
-## Output from this machine
+`python conv1d.py` prints:
 
 ```
 [3.0, 5.0]
 ```
 
-## Test
+## What it does
+
+At each position `i` the result is `sum(signal[i+j] * kernel[j])`. The kernel is not flipped. If you wanted the flipped form, reverse the kernel before you pass it.
+
+An empty signal, an empty kernel, or a kernel longer than the signal raises `ValueError("shape")`.
+
+## Run the tests
 
 ```
 python -m unittest test_conv1d.py
 ```
 
-Those tests passed before this commit.
-
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+Stride is 1. There is no same-mode padding. Both are unchecked in `ROADMAP.md`. Standard library only.
 
+MIT.
