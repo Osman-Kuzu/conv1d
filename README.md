@@ -31,3 +31,16 @@ python -m unittest test_conv1d.py
 Stride is 1. There is no same-mode padding. Both are unchecked in `ROADMAP.md`. Standard library only.
 
 MIT.
+## Arguments
+
+```
+python conv1d.py 1,2,3 1,1
+```
+
+```
+[3.0, 5.0]
+```
+
+The first argument is the signal, the second is the kernel. No arguments still prints the example above.
+
+`stride` defaults to 1. `conv1d([1, 2, 3, 4], [1, 1], stride=2)` is `[3.0, 7.0]`.

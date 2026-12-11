@@ -9,7 +9,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 
 ## Later
 - [ ] Same-mode padding
-- [ ] Stride greater than 1
+- [x] Stride greater than 1
 
 ## Not in this repository
 - No model weights
